@@ -103,7 +103,7 @@ namespace TheRealTransitionRando {
             }
             if(sceneName == "Crossroads_01" && objectName == "door1")
                 objectName = "top1";
-            if(self.FsmName == "Door Control" && TheRealTransitionRando.localSettings.finalLocationData.ContainsKey($"{sceneName}, {objectName}")) {
+            if(self.FsmName == "Door Control" && TrtrModule.instance.finalLocationData.ContainsKey($"{sceneName}, {objectName}")) {
                 FsmState grantState = self.AddState("Grant Check");
                 FsmState canEnterState = self.GetState("Can Enter?");
                 canEnterState.ClearTransitions();
@@ -140,7 +140,7 @@ namespace TheRealTransitionRando {
             while(revisedObjectName == null)
                 await Task.Yield();
             string scene = gameObject.scene.name;
-            isRandod = TheRealTransitionRando.localSettings.finalLocationData.ContainsKey($"{scene}, {revisedObjectName}");
+            isRandod = TrtrModule.instance.finalLocationData.ContainsKey($"{scene}, {revisedObjectName}");
             if(isRandod)
                 locationName = $"Transition-{scene}[{revisedObjectName}]";
         }

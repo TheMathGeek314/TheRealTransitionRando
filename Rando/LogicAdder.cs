@@ -34,27 +34,27 @@ namespace TheRealTransitionRando {
         }
 
         private static void CheckFakeData(LogicManagerBuilder lmb, JsonLogicFormat fmt) {
-            TheRealTransitionRando.localSettings.finalLocationData.Clear();
-            TheRealTransitionRando.localSettings.finalItemData.Clear();
+            TrtrModule.temploc.Clear();
+            TrtrModule.tempitem.Clear();
 
             foreach((string, string) key in TransitionCoords.locationData.Keys)
-                TheRealTransitionRando.localSettings.finalLocationData.Add($"{key.Item1}, {key.Item2}", TransitionCoords.locationData[key]);
+                TrtrModule.temploc.Add($"{key.Item1}, {key.Item2}", TransitionCoords.locationData[key]);
             foreach((string scene, string objName) in TransitionCoords.fakeLocationData.Keys) {
                 string icName = $"{scene}[{objName}]";
                 if(lmb.Transitions.Contains(icName)) {
                     lmb.AddLogicDef(new("Transition-" + icName, "*" + icName));
-                    TheRealTransitionRando.localSettings.finalLocationData.Add($"{scene}, {objName}", TransitionCoords.fakeLocationData[(scene, objName)]);
+                    TrtrModule.temploc.Add($"{scene}, {objName}", TransitionCoords.fakeLocationData[(scene, objName)]);
                 }
             }
 
             foreach(string key in TransitionCoords.itemData.Keys)
-                TheRealTransitionRando.localSettings.finalItemData.Add(key, TransitionCoords.itemData[key]);
+                TrtrModule.tempitem.Add(key, TransitionCoords.itemData[key]);
             foreach(string item in TransitionCoords.fakeItemData.Keys) {
                 string icName = item.Split('-')[1];
                 if(lmb.Transitions.Contains(icName)) {
                     Term itemTerm = lmb.GetOrAddTerm(item, TermType.State);
                     lmb.AddItem(new TrtrLogicItem(item, itemTerm));
-                    TheRealTransitionRando.localSettings.finalItemData.Add(item, TransitionCoords.fakeItemData[item]);
+                    TrtrModule.tempitem.Add(item, TransitionCoords.fakeItemData[item]);
                 }
             }
         }

@@ -27,7 +27,7 @@ namespace TheRealTransitionRando {
 
         public static void ApplyTransitionDefs(RequestBuilder rb) {
             if(TheRealTransitionRando.Settings.Enabled) {
-                foreach(TransitionData data in TheRealTransitionRando.localSettings.finalLocationData.Values) {
+                foreach(TransitionData data in TrtrModule.temploc.Values) {
                     string name = $"Transition-{data.myScene}[{data.objectName}]";
                     rb.AddLocationByName(name);
                     rb.EditLocationRequest(name, info => {
@@ -54,7 +54,7 @@ namespace TheRealTransitionRando {
         private static void SetupItems(RequestBuilder rb) {
             if(!TheRealTransitionRando.Settings.Enabled)
                 return;
-            foreach(TransitionData data in TheRealTransitionRando.localSettings.finalItemData.Values) {
+            foreach(TransitionData data in TrtrModule.tempitem.Values) {
                 string name = $"Transition-{data.targetScene}[{data.entryPoint}]";
                 rb.EditItemRequest(name, info => {
                     info.getItemDef = () => new ItemDef() {

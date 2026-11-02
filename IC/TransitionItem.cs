@@ -54,7 +54,7 @@ namespace TheRealTransitionRando {
             }
             hc.cState.onConveyor = false;
             hc.cState.onConveyorV = false;
-            TransitionData td = TheRealTransitionRando.localSettings.finalItemData[name];
+            TransitionData td = TrtrModule.instance.finalItemData[name];
             GameManager.instance.BeginSceneTransition(new GameManager.SceneLoadInfo {
                 SceneName = td.targetScene,
                 EntryGateName = td.entryPoint,

@@ -74,6 +74,7 @@ namespace TheRealTransitionRando {
                 return;
             ItemChangerMod.Modules.GetOrAdd<ItemChanger.Modules.RemoveInfectedBlockades>();
             ItemChangerMod.Modules.GetOrAdd<ItemChanger.Modules.ReversePathOfPainSaw>();
+            ItemChangerMod.Modules.GetOrAdd<TrtrModule>();
         }
 
         private static void LogRandoSettings(LogArguments args, TextWriter w) {
