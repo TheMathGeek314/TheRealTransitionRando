@@ -66,6 +66,7 @@ namespace TheRealTransitionRando {
             InteropTag tag = obj.GetOrAddTag<InteropTag>();
             tag.Message = "RandoSupplementalMetadata";
             tag.Properties["ModSource"] = TheRealTransitionRando.instance.GetName();
+            tag.Properties["PoolGroup"] = "Transitions";
             return tag;
         }
 

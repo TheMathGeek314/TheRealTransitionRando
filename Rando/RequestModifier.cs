@@ -73,7 +73,7 @@ namespace TheRealTransitionRando {
             if(!TheRealTransitionRando.Settings.Enabled)
                 return;
             HashSet<string> bannedLocations = [LocationNames.Seer, LocationNames.Grubfather, LocationNames.Egg_Shop, LocationNames.World_Sense, LocationNames.Lore_Tablet_World_Sense];
-            List<string> bannedPrefixes = ["Journal_Entry-", "Hunter's_Notes-", "Geo_Rock_Piece-", "Geo_Chest_Piece", "Colo_Geo_Piece-", "Geo_Piece_Grubfather-", "Switch-", "Fishing_Spot-", "Egg_Bomb-"];
+            List<string> bannedPrefixes = ["Journal_Entry-", "Hunter's_Notes-", "Geo_Rock_Piece-", "Geo_Chest_Piece-", "Colo_Geo_Piece-", "Geo_Piece_Grubfather-", "Switch-", "Fishing_Spot-", "Egg_Bomb-", "DreamOrb_"];
             foreach(ItemGroupBuilder igb in rb.EnumerateItemGroups()) {
                 if(igb.strategy is DefaultGroupPlacementStrategy dgps) {
                     dgps.ConstraintList.Add(new DefaultGroupPlacementStrategy.Constraint(
